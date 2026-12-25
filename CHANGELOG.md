@@ -16,7 +16,7 @@ Format: `## [version] — YYYY-MM-DD` with sections `Added`, `Changed`, `Fixed`,
 ## [0.2.0] — 2026-11-24
 
 ### Added
-- `GET /api/health` — edge endpoint that pings the DB with `SELECT 1`; used by keep-alive cron
+- `GET /api/health` — endpoint that pings the DB with `SELECT 1`; used by keep-alive cron
 - `.github/workflows/keep-alive.yml` — GitHub Actions cron (every 4 min) that hits `/api/health` to prevent Neon auto-suspend cold starts
 
 ### Fixed
