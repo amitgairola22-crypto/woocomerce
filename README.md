@@ -45,6 +45,8 @@ Fill in the values in `.env`:
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
 | `NEXT_PUBLIC_APP_URL` | Your public site URL |
 | `NEXT_PUBLIC_STRIPE_PUBLIC_KEY` | Stripe publishable key (client-side) |
+| `SEED_ADMIN_PASSWORD` | Password for the seeded admin (12+ characters) |
+| `SEED_CUSTOMER_PASSWORD` | Password for the seeded customer (12+ characters) |
 
 ### 3. Set up the database
 

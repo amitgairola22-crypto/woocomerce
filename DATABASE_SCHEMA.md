@@ -91,8 +91,8 @@ npx prisma studio
 
 ## Seed Data
 
-Run `npx prisma db seed` to populate:
-- 1 admin user (`admin@store.com` / `admin123`)
+Set `SEED_ADMIN_PASSWORD` and `SEED_CUSTOMER_PASSWORD` (12+ characters) in `.env`, then run `npx prisma db seed` to populate:
+- 1 admin user (`admin@store.com`)
 - Sample categories (Men, Women, Electronics, etc.)
 - 20 sample products with images and variants
 - Sample banners and site settings

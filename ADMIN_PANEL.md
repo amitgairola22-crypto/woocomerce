@@ -5,9 +5,9 @@
 URL: `/admin`
 Auth: Requires session with `role === "admin"` or `role === "manager"`
 
-Default credentials (seed data):
+Seeded admin account:
 - Email: `admin@store.com`
-- Password: `admin123`
+- Password: the `SEED_ADMIN_PASSWORD` you set in `.env` before seeding
 
 ## Sections
 

@@ -3,11 +3,23 @@ import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
+// Seed passwords come from the environment so they never end up in the repo.
+function requirePassword(name: string): string {
+  const value = process.env[name]
+  if (!value || value.length < 12) {
+    throw new Error(`Set ${name} (at least 12 characters) in .env before seeding`)
+  }
+  return value
+}
+
 async function main() {
+  const adminSeedPassword = requirePassword('SEED_ADMIN_PASSWORD')
+  const customerSeedPassword = requirePassword('SEED_CUSTOMER_PASSWORD')
+
   console.log('Seeding database...')
 
   // Admin user
-  const adminPassword = await bcrypt.hash('admin123', 12)
+  const adminPassword = await bcrypt.hash(adminSeedPassword, 12)
   const admin = await prisma.user.upsert({
     where: { email: 'admin@store.com' },
     update: {},
@@ -21,7 +33,7 @@ async function main() {
   console.log('Created admin:', admin.email)
 
   // Sample customer
-  const customerPassword = await bcrypt.hash('customer123', 12)
+  const customerPassword = await bcrypt.hash(customerSeedPassword, 12)
   const customer = await prisma.user.upsert({
     where: { email: 'customer@store.com' },
     update: {},
@@ -303,9 +315,7 @@ async function main() {
   console.log('Created shipping zone:', shippingZone.name)
 
   console.log('Seeding complete!')
-  console.log('\n--- Login credentials ---')
-  console.log('Admin: admin@store.com / admin123')
-  console.log('Customer: customer@store.com / customer123')
+  console.log('New accounts use the passwords set in .env; existing accounts are unchanged.')
 }
 
 main()
